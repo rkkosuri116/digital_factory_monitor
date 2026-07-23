@@ -1,23 +1,22 @@
 import mysql.connector
 from mysql.connector import Error
-
+from config.settings import DB_CONFIG
 
 def create_connection():
+    """
+    Create and return a connection to the Digital Factory database.
+    """
+
     try:
-        connection = mysql.connector.connect(
-            host="localhost",
-            user="digital_factory_user",
-            password="Factory@2026",
-            database="digital_factory"
-        )
+        connection = mysql.connector.connect(**DB_CONFIG)
 
         if connection.is_connected():
             print("✅ Successfully connected to Digital Factory Database!")
 
         return connection
 
-    except Error as e:
-        print(f"❌ Error: {e}")
+    except Error as error:
+        print(f"❌ Database connection failed: {error}")
         return None
 
 
