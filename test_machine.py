@@ -1,12 +1,15 @@
 from models.machine import Machine
 assembly = Machine(
     "M001",
-    "Assembly station",
+    "Assembly Station",
     "Line A",
     "Assembly"
 )
+assembly.generate_sensor_data()
 
-print(assembly.machine_id)
-print(assembly.name)
 print(assembly.temperature)
+print(assembly.vibration)
+print(assembly.power)
+print(assembly.rpm)
+print(assembly.timestamp)
 print(assembly.status)

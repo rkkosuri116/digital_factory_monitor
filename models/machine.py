@@ -17,4 +17,35 @@ class Machine:
         self.power = None
         self.rpm = None
         self.timestamp = None
-        
+
+    def generate_sensor_data(self):
+
+        self.temperature = round(random.uniform(35, 60), 2)
+        self.vibration = round(random.uniform(0.10, 1.20), 2)
+        self.power = round(random.uniform(4.5, 8.5), 2)
+        self.rpm = random.randint(1450, 1550)
+        self.timestamp = datetime.now()
+        self.status = "Running"
+
+        return (
+                self.machine_id,
+                self.timestamp,
+                self.temperature,
+                self.vibration,
+                self.power,
+                self.rpm,
+                self.status
+            )
+    def get_database_tuple(self):
+        return (
+            self.machine_id,
+            self.timestamp,
+            self.temperature,
+            self.vibration,
+            self.power,
+            self.rpm,
+            self.status
+        )
+
+
+    
