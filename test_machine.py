@@ -5,11 +5,7 @@ assembly = Machine(
     "Line A",
     "Assembly"
 )
-assembly.generate_sensor_data()
 
-print(assembly.temperature)
-print(assembly.vibration)
-print(assembly.power)
-print(assembly.rpm)
-print(assembly.timestamp)
-print(assembly.status)
+for i in range(10):
+    assembly.generate_sensor_data()
+    print(assembly.status)
