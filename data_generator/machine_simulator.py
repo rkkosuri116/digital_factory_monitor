@@ -31,14 +31,14 @@ def main():
         Machine("M002","Packing Station","Line B","Packing"),
         Machine("M003","Inspection Station","Line C","Inspection")
     ]
+    for _ in range(100):
+        for machine in machines:
+            machine.generate_sensor_data()
+            data = machine.get_database_tuple()
 
-    for machine in machines:
-        machine.generate_sensor_data()
-        data = machine.get_database_tuple()
+            insert_sensor_data(connection, data)
 
-        insert_sensor_data(connection, data)
-
-        print(f"Inserted: {data}")
+            print(f"Inserted: {data}")
 
     connection.close()
 
